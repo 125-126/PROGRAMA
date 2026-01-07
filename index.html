@@ -1,0 +1,642 @@
+<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <title>Cronograma Ministerio de Alabanza 2026</title> <style> body { font-family: Arial, Helvetica, sans-serif; background: #e5e7eb; padding: 20px; color: #0f172a; font-weight: bold; } /* TITULOS */ h1, h2 { text-align: center; margin: 5px 0; color: #1e3a8a; } .versiculo { text-align: center; font-style: italic; margin: 15px 0 25px; color: #334155; } /* CONTENEDOR TABLA (SCROLL) */ .tabla-contenedor { overflow-x: auto; margin-top: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 12px; } /* TABLA */ table { border-collapse: collapse; width: 100%; min-width: 1200px; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); } th, td { border: 1px solid #64748b; padding: 8px; text-align: center; font-size: 14px; } /* CABECERA CON DEGRADADO */ th { background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; font-weight: bold; text-transform: uppercase; } /* FILAS ALTERNADAS */ tbody tr:nth-child(even) { background: #f1f5f9; } tbody tr:nth-child(odd) { background: #ffffff; } .nombre { text-align: left; padding-left: 12px; } /* MESES */ .mes { background: linear-gradient(90deg, #93c5fd, #bfdbfe); color: #1e3a8a; } /* CURSOR PARA CELDAS INTERACTIVAS */ .x, td { cursor: pointer; } /* MODAL */ #modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); /* Fondo semitransparente */ backdrop-filter: blur(4px); /* Desenfoque detrás del modal */ z-index: 9999; animation: fadeIn 0.3s ease-in-out; } #modal-content { max-width: 700px; margin: 60px auto; background: linear-gradient(135deg, #f0f9ff, #dbeafe); /* Degradado azul claro */ padding: 30px; border-radius: 20px; box-shadow: 0 12px 25px rgba(0,0,0,0.25); border: 2px solid #3b82f6; animation: slideIn 0.3s ease-out; } #modal-content h2 { text-align: center; color: #1e3a8a; margin-bottom: 20px; background: linear-gradient(90deg, #3b82f6, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; /* Degradado en el texto */ font-size: 1.8em; font-weight: bold; } /* PARTICIPANTES */ .participantes { margin-top: 20px; } .participantes h3 { margin-bottom: 10px; color: #1e3a8a; text-align: center; font-size: 1.3em; } /* FILA PARTICIPANTE ESTILO CARD */ .fila { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; background: linear-gradient(90deg, #e0f2fe, #bae6fd); box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; } .fila:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); } /* ASISTENCIA BOTONES */ .asistencia button { padding: 5px 12px; font-weight: bold; border-radius: 8px; border: 1px solid #1e3a8a; background: #e5e7eb; cursor: pointer; transition: all 0.2s; } .asistencia button:hover { transform: scale(1.1); } .asistencia .si-activo { background: #15803d; color: white; } .asistencia .no-activo { background: #b91c1c; color: white; } /* BOTÓN CERRAR CON DEGRADADO */ #cerrar { display: block; margin: 25px auto 0; padding: 10px 26px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; border: none; cursor: pointer; font-weight: bold; transition: all 0.3s; } #cerrar:hover { background: linear-gradient(135deg, #2563eb, #3b82f6); transform: scale(1.05); } /* ANIMACIONES */ @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes slideIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } } /* CERRAR */ #cerrar { display: block; margin: 25px auto 0; padding: 10px 26px; border-radius: 8px; background: #1e3a8a; color: white; border: none; cursor: pointer; transition: background 0.2s; } #cerrar:hover { background: #2563eb; } tbody tr:hover { background: linear-gradient(90deg, #bfdbfe, #93c5fd); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.3s ease; } .nombre { background: #dbeafe; border-radius: 8px; padding-left: 15px; font-weight: bold; box-shadow: inset 0 0 5px rgba(0,0,0,0.05); } .x:hover { color: #2563eb; font-weight: bold; transform: scale(1.2); transition: all 0.2s; } .mes { background: linear-gradient(90deg, #60a5fa, #3b82f6); color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); } .x { position: relative; } .x::after { content: attr(data-fecha); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); background: #1e3a8a; color: white; padding: 3px 6px; border-radius: 6px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.3s; } .x:hover::after { opacity: 1; } .tabla-contenedor table { transition: transform 0.3s, box-shadow 0.3s; } .tabla-contenedor table:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); } /* MODAL FORMULARIO: Fondo y posición */ #modalPrograma { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); /* Fondo semitransparente más oscuro */ backdrop-filter: blur(6px); /* Desenfoque más suave */ z-index: 9999; padding: 20px; overflow-y: auto; } /* CONTENEDOR DEL FORMULARIO */ #modalProgramaContent { max-width: 700px; margin: 50px auto; background: linear-gradient(145deg, #f0f9ff, #dbeafe); padding: 30px 40px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); border: 2px solid #3b82f6; animation: slideIn 0.4s ease-out; } /* TITULO DEL FORMULARIO */ #modalProgramaContent h2 { text-align: center; font-size: 2em; font-weight: 900; margin-bottom: 25px; background: linear-gradient(90deg, #3b82f6, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; } /* INPUTS Y SELECT */ #modalProgramaContent input[type="date"], #modalProgramaContent select { width: 100%; padding: 10px 12px; margin-bottom: 18px; border-radius: 12px; border: 1px solid #64748b; font-size: 15px; transition: all 0.3s; } #modalProgramaContent input[type="date"]:focus, #modalProgramaContent select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 8px rgba(59,130,246,0.4); } /* TIPOS DE ALABANZAS */ .tipos-alabanzas { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; } .tipoAlabanza { background: #e0f2fe; padding: 12px 15px; border-radius: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.08); font-size: 14px; } /* LISTA DE ALABANZAS AGREGADAS */ .listaAlabanzas { margin-top: 8px; padding-left: 15px; } .listaAlabanzas li { margin-bottom: 5px; font-size: 14px; color: #1e3a8a; } /* BOTONES AGREGAR ALABANZA */ .agregarAlabanzaBtn { margin-top: 8px; padding: 5px 12px; font-size: 13px; border-radius: 8px; border: none; background: linear-gradient(135deg,#3b82f6,#60a5fa); color: white; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; } .agregarAlabanzaBtn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(59,130,246,0.4); } /* BOTONES GUARDAR Y CERRAR */ #guardarPrograma, #cerrarPrograma { padding: 10px 20px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; font-size: 15px; margin-top: 10px; transition: all 0.2s; } #guardarPrograma { background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; } #guardarPrograma:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(59,130,246,0.4); } #cerrarPrograma { background: #ef4444; color: white; } #cerrarPrograma:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(239,68,68,0.4); } 
+
+/* ANIMACION DE ENTRADA */ @keyframes slideIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } } 
+
+/* RESPONSIVO */ @media (max-width: 750px) { #modalProgramaContent { padding: 25px 20px; } .tipos-alabanzas { grid-template-columns: 1fr; } } .participantes-listado {
+  max-width: 800px;
+  margin: 20px auto 40px;
+}
+
+.participantes-listado .fila {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #e0f2fe, #bae6fd);
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.participantes-listado .fila:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* BOTÓN FIJO SUPERIOR DERECHO */
+.boton-flotante {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 9999;
+
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: white;
+  border: none;
+
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(59,130,246,0.45);
+  transition: all 0.3s ease;
+}
+
+/* HOVER */
+.boton-flotante:hover {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(59,130,246,0.6);
+}
+
+/* CLICK */
+.boton-flotante:active {
+  transform: scale(0.95);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .boton-flotante {
+    top: 10px;
+    right: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+body {
+  padding-top: 60px;
+}
+
+<button id="verProgramaBtn" style="
+  display:none;
+  position:absolute;
+  top:15px;
+  right:15px;
+  padding:6px 12px;
+  border-radius:8px;
+  background:#3b82f6;
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:10000;
+">
+  📄 Ver Programa
+</button>
+
+</style> 
+
+
+
+
+
+
+
+
+<body>
+
+<h1>MINISTERIO DE ALABANZA</h1>
+<h2>Privilegios enero – abril 2026</h2>
+
+<div class="versiculo">
+  “Servid a Jehová con alegría; venid ante su presencia con regocijo.”<br>
+  Salmos 100:2
+</div>
+
+<div class="tabla-contenedor">
+  <table>
+
+    <thead>
+      <tr>
+        <th rowspan="2">No</th>
+        <th rowspan="2">Hermano(a)</th>
+        <th class="mes" colspan="4">ENERO</th>
+        <th class="mes" colspan="4">FEBRERO</th>
+        <th class="mes" colspan="5">MARZO</th>
+        <th class="mes" colspan="4">ABRIL</th>
+      </tr>
+      <tr>
+        <th>4</th><th>11</th><th>18</th><th>25</th>
+        <th>1</th><th>8</th><th>15</th><th>22</th>
+        <th>1</th><th>8</th><th>15</th><th>22</th><th>29</th>
+        <th>5</th><th>12</th><th>19</th><th>26</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- JUAN -->
+      <tr>
+        <td>1</td>
+        <td class="nombre">Hermano Juan Monterrosa</td>
+
+        <!-- ENERO -->
+        <td><span class="x" onclick="abrirModal('juan','04 Ene')">X</span></td>
+        <td></td><td></td><td></td>
+
+        <!-- FEBRERO -->
+        <td><span class="x" onclick="abrirModal('juan','01 Feb')">X</span></td>
+        <td></td><td></td><td></td>
+
+        <!-- MARZO -->
+        <td><span class="x" onclick="abrirModal('juan','01 Mar')">X</span></td>
+        <td></td><td></td><td></td>
+        <td><span class="x" onclick="abrirModal('juan','29 Mar')">X</span></td>
+
+        <!-- ABRIL -->
+        <td></td><td></td><td></td>
+        <td><span class="x" onclick="abrirModal('juan','26 Abr')">X</span></td>
+      </tr>
+
+      <!-- GABRIEL -->
+      <tr>
+        <td>2</td>
+        <td class="nombre">Hermano Gabriel Olivares</td>
+
+        <!-- ENERO -->
+        <td></td>
+        <td><span class="x" onclick="abrirModal('gabriel','11 Ene')">X</span></td>
+        <td></td><td></td>
+
+        <!-- FEBRERO -->
+        <td></td>
+        <td><span class="x" onclick="abrirModal('gabriel','08 Feb')">X</span></td>
+        <td></td><td></td>
+
+        <!-- MARZO -->
+        <td></td>
+        <td><span class="x" onclick="abrirModal('gabriel','08 Mar')">X</span></td>
+        <td></td><td></td>
+        <td></td>
+
+        <!-- ABRIL -->
+        <td><span class="x" onclick="abrirModal('gabriel','05 Abr')">X</span></td>
+        <td></td><td></td><td></td>
+      </tr>
+
+      <!-- ENRIQUE -->
+      <tr>
+        <td>3</td>
+        <td class="nombre">Hermano Enrique Ramírez</td>
+
+        <!-- ENERO -->
+        <td></td><td></td>
+        <td><span class="x" onclick="abrirModal('enrique','18 Ene')">X</span></td>
+        <td></td>
+
+        <!-- FEBRERO -->
+        <td></td><td></td>
+        <td><span class="x" onclick="abrirModal('enrique','15 Feb')">X</span></td>
+        <td></td>
+
+        <!-- MARZO -->
+        <td></td><td></td>
+        <td><span class="x" onclick="abrirModal('enrique','15 Mar')">X</span></td>
+        <td></td><td></td>
+
+        <!-- ABRIL -->
+        <td></td>
+        <td><span class="x" onclick="abrirModal('enrique','12 Abr')">X</span></td>
+        <td></td><td></td>
+      </tr>
+
+      <!-- CARLOS -->
+      <tr>
+        <td>4</td>
+        <td class="nombre">Hermano Carlos García</td>
+
+        <!-- ENERO -->
+        <td></td><td></td><td></td>
+        <td><span class="x" onclick="abrirModal('carlos','25 Ene')">X</span></td>
+
+        <!-- FEBRERO -->
+        <td></td><td></td><td></td>
+        <td><span class="x" onclick="abrirModal('carlos','22 Feb')">X</span></td>
+
+        <!-- MARZO -->
+        <td></td><td></td><td></td>
+        <td><span class="x" onclick="abrirModal('carlos','22 Mar')">X</span></td>
+        <td></td>
+
+        <!-- ABRIL -->
+        <td></td><td></td>
+        <td><span class="x" onclick="abrirModal('carlos','19 Abr')">X</span></td>
+        <td></td>
+      </tr>
+
+    </tbody>
+
+  </table>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div id="modal-content">
+
+    <!-- Título dinámico con la fecha -->
+    <h2 id="modal-titulo">📅 Servicio Dominical</h2>
+
+    <!-- Director -->
+    <p class="director" id="director"></p>
+
+    <!-- Participantes -->
+    <div class="participantes">
+      <h3>🎶 Participantes</h3>
+      <div id="equipo"></div>
+    </div>
+
+    <!-- Botón VER PROGRAMA -->
+    <button id="verProgramaBtn" style="display:none;" onclick="verPrograma()">
+      📄 Ver Programa
+    </button>
+
+    <!-- Botón cerrar -->
+    <button id="cerrar" onclick="cerrarModal()">Cerrar</button>
+
+  </div>
+</div>
+
+
+<h2 style="text-align:center; margin-top:40px;">
+📋 Control de Asistencia – Ministerio de Alabanza
+</h2>
+
+<div class="tabla-contenedor">
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Nombre</th>
+      <th class="mes" colspan="4">ENERO</th>
+      <th class="mes" colspan="4">FEBRERO</th>
+      <th class="mes" colspan="5">MARZO</th>
+      <th class="mes" colspan="4">ABRIL</th>
+    </tr>
+    <tr>
+      <th>4</th><th>11</th><th>18</th><th>25</th>
+      <th>1</th><th>8</th><th>15</th><th>22</th>
+      <th>1</th><th>8</th><th>15</th><th>22</th><th>29</th>
+      <th>5</th><th>12</th><th>19</th><th>26</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td class="nombre">Hermano Enrique Ramírez</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Juan Monterrosa</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Gabriel Olivares</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Carlos García</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Danilo</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Hugo Sorto</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Carlos Olivares</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermano Noé García</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+    <tr>
+      <td class="nombre">Hermana Lesly Cruz</td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+      <td class="asist"></td><td class="asist"></td><td class="asist"></td><td class="asist"></td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+
+<button id="crearProgramaBtn" class="boton-flotante">
+  ➕ Crear Programa
+</button>
+
+<!-- MODAL FORMULARIO MEJORADO -->
+<div id="modalPrograma">
+
+  <div id="modalProgramaContent">
+
+    <h2>📝 Crear Programa de Alabanza</h2>
+
+    <label for="fechaPrograma">Fecha del Servicio:</label>
+    <input type="date" id="fechaPrograma" required>
+
+    <label for="vocalistaPrograma">Vocalista del Servicio:</label>
+    <select id="vocalistaPrograma">
+      <option value="">Seleccione un vocalista</option>
+      <option value="Juan Monterrosa">Juan Monterrosa</option>
+      <option value="Gabriel Olivares">Gabriel Olivares</option>
+      <option value="Enrique Ramírez">Enrique Ramírez</option>
+      <option value="Carlos García">Carlos García</option>
+    </select>
+
+    <label>Seleccione las alabanzas:</label>
+
+    <div class="tipos-alabanzas">
+
+      <div class="tipoAlabanza" data-tipo="Tradicional">
+        <input type="checkbox" id="tradicional">
+        <label for="tradicional">Alabanzas Tradicionales</label>
+        <button type="button" class="agregarAlabanzaBtn">Agregar</button>
+        <ul class="listaAlabanzas" id="listaTradicional"></ul>
+      </div>
+
+      <div class="tipoAlabanza" data-tipo="Jubilo">
+        <input type="checkbox" id="jubilo">
+        <label for="jubilo">Júbilo</label>
+        <button type="button" class="agregarAlabanzaBtn">Agregar</button>
+        <ul class="listaAlabanzas" id="listaJubilo"></ul>
+      </div>
+
+      <div class="tipoAlabanza" data-tipo="Coros">
+        <input type="checkbox" id="coros">
+        <label for="coros">Coros</label>
+        <button type="button" class="agregarAlabanzaBtn">Agregar</button>
+        <ul class="listaAlabanzas" id="listaCoros"></ul>
+      </div>
+
+      <div class="tipoAlabanza" data-tipo="Adoracion">
+        <input type="checkbox" id="adoracion">
+        <label for="adoracion">Alabanzas de Adoración</label>
+        <button type="button" class="agregarAlabanzaBtn">Agregar</button>
+        <ul class="listaAlabanzas" id="listaAdoracion"></ul>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;">
+      <button type="button" id="guardarPrograma">💾 Guardar Programa</button>
+      <button type="button" id="cerrarPrograma">❌ Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL DE ASISTENCIA -->
+<div id="modal">
+  <div id="modal-content">
+    <h2 id="modal-titulo">📅 Servicio Dominical</h2>
+    <p class="director" id="director"></p>
+
+    <div class="participantes">
+      <h3>🎶 Participantes</h3>
+      <div id="equipo"></div>
+    </div>
+
+    <!-- BOTÓN VER PROGRAMA -->
+    <button id="verProgramaBtn" style="
+      display:none;
+      margin: 15px auto;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+    ">
+      📄 Ver Programa
+    </button>
+
+    <button id="cerrar" onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+// ---- EQUIPOS ----
+const equipos = {
+  juan: { director: "🎤 Vocalista: Hermano Juan Monterrosa", lista: ["🎸 Guitarra: Hermano Danilo","🎸 Bajo: Hermano Noé","🎹 Teclado: Hermano Hugo","🥁 Batería: Hermano Carlos Olivares","🎤 Coro: Hermana Lesly"] },
+  gabriel: { director: "🎤 Vocalista: Hermano Gabriel Olivares", lista: ["🎸 Guitarra: Hermano Hugo","🎸 Bajo: Hermano Danilo","🎹 Teclado: Hermano Carlos García","🥁 Batería: Hermano Noé","🎤 Coro: Hermana Lesly"] },
+  enrique: { director: "🎤 Vocalista: Hermano Enrique Ramírez", lista: ["🎸 Guitarra: Hermano Danilo","🎸 Bajo: Hermano Noé","🎹 Teclado: Hermano Hugo","🥁 Batería: Hermano Carlos Olivares","🎤 Coro: Hermana Lesly"] },
+  carlos: { director: "🎤 Vocalista: Hermano Carlos García", lista: ["🎸 Guitarra: Hermano Hugo","🎸 Bajo: Hermano Danilo","🎹 Teclado: Hermano Noé","🥁 Batería: Hermano Carlos Olivares","🎤 Coro: Hermana Lesly"] }
+};
+
+// ---- MODAL DE ASISTENCIA ----
+function abrirModal(clave, fecha) {
+  const tituloModal = document.getElementById("modal-titulo");
+  const directorEl = document.getElementById("director");
+  const cont = document.getElementById("equipo");
+  const verProgramaBtn = document.getElementById("verProgramaBtn");
+
+  tituloModal.innerText = `📅 Servicio Dominical del ${fecha}`;
+  directorEl.innerHTML = equipos[clave].director;
+  cont.innerHTML = "";
+
+  // Mostrar participantes
+  equipos[clave].lista.forEach(p => {
+    cont.innerHTML += `
+      <div class="fila">
+        <div>${p}</div>
+        <div class="asistencia">
+          <span>¿Asistirá?</span>
+          <button type="button" onclick="marcar(this,'si')">SÍ</button>
+          <button type="button" onclick="marcar(this,'no')">NO</button>
+        </div>
+      </div>
+    `;
+  });
+
+
+  // Mostrar botón Ver Programa si existe
+  const programas = JSON.parse(localStorage.getItem("programas")) || [];
+  const vocalista = equipos[clave].director.split(": ")[1];
+  const programaParaFecha = programas.find(p => p.fecha === fecha && p.vocalista === vocalista);
+
+  if (programaParaFecha) {
+    verProgramaBtn.style.display = "block";
+    verProgramaBtn.onclick = () => mostrarPrograma(programaParaFecha);
+  } else {
+    verProgramaBtn.style.display = "none";
+  }
+
+  document.getElementById("modal").style.display = "block";
+}
+
+function cerrarModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function marcar(btn, tipo) {
+  const botones = btn.parentElement.querySelectorAll("button");
+  botones.forEach(b => b.classList.remove("si-activo", "no-activo"));
+  btn.classList.add(tipo === "si" ? "si-activo" : "no-activo");
+}
+
+// ---- MODAL PROGRAMA ----
+const modalPrograma = document.getElementById("modalPrograma");
+const cerrarBtn = document.getElementById("cerrarPrograma");
+const guardarBtn = document.getElementById("guardarPrograma");
+
+cerrarBtn.onclick = () => modalPrograma.style.display = "none";
+document.getElementById("crearProgramaBtn").onclick = () => modalPrograma.style.display = "block";
+
+// ---- ALABANZAS TEMPORALES ----
+let alabanzasTemp = { Tradicional: [], Jubilo: [], Coros: [], Adoracion: [] };
+
+// ---- BOTONES AGREGAR ALABANZA ----
+document.querySelectorAll(".agregarAlabanzaBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tipo = btn.parentElement.getAttribute("data-tipo");
+    const input = document.createElement("input");
+    input.type = "text"; input.placeholder = `Nombre de la alabanza (${tipo})`; input.style.margin="5px 0"; input.style.width="70%"; input.style.padding="4px";
+    const addBtn = document.createElement("button"); addBtn.type="button"; addBtn.innerText="Agregar";
+
+    addBtn.onclick = () => {
+      if (input.value.trim() !== "") {
+        alabanzasTemp[tipo].push(input.value.trim());
+        const ul = document.getElementById("lista" + tipo);
+        const li = document.createElement("li"); li.style.display="flex"; li.style.justifyContent="space-between"; li.style.alignItems="center";
+        const texto = document.createElement("span"); texto.innerText = input.value.trim();
+        const borrar = document.createElement("button"); borrar.innerText="❌"; borrar.style.marginLeft="10px";
+        borrar.onclick = () => { ul.removeChild(li); alabanzasTemp[tipo] = alabanzasTemp[tipo].filter(a => a !== texto.innerText); };
+        li.appendChild(texto); li.appendChild(borrar); ul.appendChild(li);
+        input.remove(); addBtn.remove();
+      }
+    };
+
+    btn.parentElement.appendChild(input); btn.parentElement.appendChild(addBtn); input.focus();
+  });
+});
+
+// ---- GUARDAR PROGRAMA ----
+guardarBtn.onclick = () => {
+  const fecha = document.getElementById("fechaPrograma").value;
+  const vocalista = document.getElementById("vocalistaPrograma").value;
+  if (!fecha || !vocalista) { alert("Seleccione fecha y vocalista"); return; }
+  const programa = { fecha, vocalista, alabanzas: JSON.parse(JSON.stringify(alabanzasTemp)) };
+  let programas = JSON.parse(localStorage.getItem("programas")) || [];
+  programas.push(programa); localStorage.setItem("programas", JSON.stringify(programas));
+  modalPrograma.style.display="none"; limpiarFormulario();
+  alert("Programa guardado correctamente ✔");
+};
+
+// ---- LIMPIAR FORMULARIO ----
+function limpiarFormulario() {
+  document.getElementById("fechaPrograma").value=""; document.getElementById("vocalistaPrograma").value="";
+  ["Tradicional","Jubilo","Coros","Adoracion"].forEach(tipo => { const ul=document.getElementById("lista"+tipo); if(ul) ul.innerHTML=""; });
+  alabanzasTemp={ Tradicional: [], Jubilo: [], Coros: [], Adoracion: [] };
+}
+
+// ---- CONTROL DE ASISTENCIA EN TABLA ----
+document.querySelectorAll(".asist").forEach(celda => {
+  celda.addEventListener("click", () => {
+    if(celda.textContent==="") { celda.textContent="✔"; celda.style.color="green"; }
+    else if(celda.textContent==="✔") { celda.textContent="✘"; celda.style.color="red"; }
+    else { celda.textContent=""; celda.style.color=""; }
+  });
+});
+
+// ---- MOSTRAR PROGRAMA ----
+function mostrarPrograma(programa) {
+  const cont = document.getElementById("equipo");
+  let html = `<h3 style="text-align:center;margin-bottom:10px;">📋 Programa de Alabanza</h3>`;
+  for(let tipo in programa.alabanzas) {
+    if(programa.alabanzas[tipo].length>0){
+      html += `<h4 style="margin:8px 0;">${tipo}</h4><ul>`;
+      programa.alabanzas[tipo].forEach(a => html += `<li>${a}</li>`);
+      html += `</ul>`;
+    }
+  }
+  cont.innerHTML = html;
+}
+
+
+function abrirModal(clave, fecha) {
+  const tituloModal = document.getElementById("modal-titulo");
+  const directorEl = document.getElementById("director");
+  const cont = document.getElementById("equipo");
+  const verProgramaBtn = document.getElementById("verProgramaBtn");
+
+  tituloModal.innerText = `📅 Servicio Dominical del ${fecha}`;
+  directorEl.innerHTML = equipos[clave].director;
+  cont.innerHTML = "";
+
+  // Mostrar participantes
+  equipos[clave].lista.forEach(p => {
+    cont.innerHTML += `
+      <div class="fila">
+        <div>${p}</div>
+        <div class="asistencia">
+          <span>¿Asistirá?</span>
+          <button type="button" onclick="marcar(this,'si')">SÍ</button>
+          <button type="button" onclick="marcar(this,'no')">NO</button>
+        </div>
+      </div>
+    `;
+  });
+
+  // Mostrar botón Ver Programa si existe
+  const programas = JSON.parse(localStorage.getItem("programas")) || [];
+  const vocalista = equipos[clave].director.split(": ")[1];
+  const programaParaFecha = programas.find(p => p.fecha === fecha && p.vocalista === vocalista);
+
+  if (programaParaFecha) {
+    verProgramaBtn.style.display = "block";
+    verProgramaBtn.onclick = () => mostrarPrograma(programaParaFecha);
+  } else {
+    verProgramaBtn.style.display = "none";
+  }
+
+  document.getElementById("modal").style.display = "block";
+}
+
+
+</script> 
+
+</body> 
+
+</html>
